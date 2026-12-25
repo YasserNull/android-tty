@@ -1,0 +1,8 @@
+/build/
+/busybox
+/libmagiskboot.so
+*.img
+*.img.lz4
+*.tar
+__pycache__/
+target/
