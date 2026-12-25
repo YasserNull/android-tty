@@ -1,0 +1,40 @@
+service dualboot-supervisor /dualboot/boot-supervisor
+    disabled
+    user root
+    group root graphics input inet
+    seclabel u:r:recovery:s0
+    onrestart setprop sys.dualboot.fallback 1
+    onrestart stop dualboot-supervisor
+
+service dualboot-deadline /system/bin/toybox sleep 86400
+    disabled
+    oneshot
+    user nobody
+    group nobody
+    seclabel u:r:recovery:s0
+    timeout_period 6
+
+on boot
+    setprop sys.dualboot.active 0
+    setprop sys.dualboot.fallback 0
+    start dualboot-deadline
+    start dualboot-supervisor
+    setprop sys.dualboot.active 1
+
+on property:sys.dualboot.lease=a && property:sys.dualboot.active=1
+    restart dualboot-deadline
+
+on property:sys.dualboot.lease=b && property:sys.dualboot.active=1
+    restart dualboot-deadline
+
+on property:init.svc.dualboot-deadline=stopped && property:sys.dualboot.active=1
+    setprop sys.dualboot.fallback 1
+
+on property:init.svc.dualboot-supervisor=stopped && property:sys.dualboot.active=1
+    setprop sys.dualboot.fallback 1
+
+on property:sys.dualboot.fallback=1 && property:sys.dualboot.active=1
+    setprop sys.dualboot.active 0
+    stop dualboot-deadline
+    stop dualboot-supervisor
+    start recovery

@@ -1,0 +1,13 @@
+{
+  "model": "SM-N770F",
+  "platform": "universal9810",
+  "display": "fbdev",
+  "touch_rotation": 0,
+  "kernel_drm": false,
+  "terminal_cell": [18, 36],
+  "terminal_insets": [120, 48],
+  "bootloader_revision": "N770FXXS9HXA3",
+  "bootloader_ramdisk_address": "0x89000000",
+  "bootloader_dtb_address": "0x8a100000",
+  "hardware_verified": false
+}

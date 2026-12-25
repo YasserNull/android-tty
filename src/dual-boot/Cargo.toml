@@ -1,0 +1,27 @@
+[package]
+name = "recovery-dual-boot"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[[bin]]
+name = "boot-menu"
+path = "menu.rs"
+
+[[bin]]
+name = "boot-supervisor"
+path = "supervisor.rs"
+
+[[example]]
+name = "supervisor-probe"
+path = "../../tests/supervisor_probe.rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
