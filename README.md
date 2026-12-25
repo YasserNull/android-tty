@@ -73,7 +73,7 @@ The boot menu and the supervisor are written in **Rust**, because they run at th
 
 ### Requirements
 
-- Linux on AArch64 (ARM64). On an x86-64 PC, use an ARM64 virtual machine or container; this has not been tested yet
+- Linux on ARM64 (AArch64), on a phone or a computer. An x86-64 PC needs an ARM64 virtual machine or container, which has not been tested yet
 - Python 3, make and pkg-config
 - `aarch64-linux-gnu-gcc` with static libc
 - Rust and Cargo
@@ -102,6 +102,40 @@ recovery-dualboot.img
 ```
 
 The build runs all tests first and never changes `recovery.img`. To run the checks without creating an image, add `--validate-only`.
+
+### Building on the Phone
+
+You can build directly on an Android phone with [Termux](https://termux.dev). The phone is already ARM64, so no cross-compiling is needed, and `libmagiskboot.so` from the Magisk APK runs as it is. The project was built this way.
+
+1. Install Debian 13 in Termux and open it:
+
+```sh
+pkg install proot-distro
+proot-distro install debian
+proot-distro login debian
+```
+
+2. Install the requirements inside Debian:
+
+```sh
+apt update
+apt install git python3 build-essential pkg-config cargo rustc \
+  libfreetype-dev libpng-dev libbrotli-dev libbz2-dev zlib1g-dev \
+  fonts-dejavu-core fonts-dejavu-mono setools
+```
+
+3. Get the project, put `recovery.img` and `libmagiskboot.so` in its folder, and make the second one executable:
+
+```sh
+git clone https://github.com/YasserNull/android-tty
+cd android-tty
+chmod +x libmagiskboot.so
+```
+
+4. Run the build commands from [Building the Image](#building-the-image).
+
+> [!NOTE]
+> Build inside Debian, not in Termux itself, because the project needs static Linux libraries. Root is not needed for building.
 
 ## Modifying the Project
 
