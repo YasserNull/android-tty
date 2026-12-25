@@ -111,7 +111,7 @@ The project can also be built on an Android phone with [Termux](https://termux.d
 - **QEMU** (`qemu-system-aarch64`): tests the image before flashing, see [Troubleshooting](#troubleshooting).
 
 > [!NOTE]
-> The build scripts currently need a Linux environment inside Termux, such as Debian from `proot-distro`, because they use static Linux libraries.
+> Building has been tested in Termux inside a proot Debian environment.
 
 ## Modifying the Project
 
