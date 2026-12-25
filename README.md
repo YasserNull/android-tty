@@ -105,37 +105,13 @@ The build runs all tests first and never changes `recovery.img`. To run the chec
 
 ### Building on the Phone
 
-You can build directly on an Android phone with [Termux](https://termux.dev). The phone is already ARM64, so no cross-compiling is needed, and `libmagiskboot.so` from the Magisk APK runs as it is. The project was built this way.
+The project can also be built on an Android phone with [Termux](https://termux.dev). The phone is already ARM64, so these tools run on it directly:
 
-1. Install Debian 13 in Termux and open it:
-
-```sh
-pkg install proot-distro
-proot-distro install debian
-proot-distro login debian
-```
-
-2. Install the requirements inside Debian:
-
-```sh
-apt update
-apt install git python3 build-essential pkg-config cargo rustc \
-  libfreetype-dev libpng-dev libbrotli-dev libbz2-dev zlib1g-dev \
-  fonts-dejavu-core fonts-dejavu-mono setools
-```
-
-3. Get the project, put `recovery.img` and `libmagiskboot.so` in its folder, and make the second one executable:
-
-```sh
-git clone https://github.com/YasserNull/android-tty
-cd android-tty
-chmod +x libmagiskboot.so
-```
-
-4. Run the build commands from [Building the Image](#building-the-image).
+- **MagiskBoot** (`libmagiskboot.so` from the Magisk APK): unpacks and repacks the recovery image.
+- **QEMU** (`qemu-system-aarch64`): tests the image before flashing, see [Troubleshooting](#troubleshooting).
 
 > [!NOTE]
-> Build inside Debian, not in Termux itself, because the project needs static Linux libraries. Root is not needed for building.
+> The build scripts currently need a Linux environment inside Termux, such as Debian from `proot-distro`, because they use static Linux libraries.
 
 ## Modifying the Project
 
