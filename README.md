@@ -29,17 +29,18 @@ The project is meant to be dynamic: it takes the recovery image of a device, add
 > [!NOTE]
 > The project is under development. The terminal and dual boot work, and have only been tested on the Samsung Galaxy Note10 Lite. The build currently rejects images from devices without a device profile.
 
-## What Can It Be Used For?
+## How Could This Project Be Useful?
 
-The recovery can start a kernel with a screen, touch and storage without Android. Some ideas that can be built on that:
+These are only suggestions for what the project might be useful for. They are not included features, they have not been tested, and some may turn out not to be possible on every device.
 
-- **Run Linux directly**: start a distribution such as Debian or Alpine on the phone's kernel, without Android running underneath.
-- **Build your own system**: a custom interface or a small operating system that starts from the menu.
-- **Rescue and backup**: copy files or repair partitions when Android does not boot.
-- **Hardware testing**: work with the screen, touch and kernel devices directly.
-- **Multi-boot**: keep several systems in one menu next to the stock recovery.
+- **Running Linux directly**: perhaps starting a Linux distribution on the phone without Android running underneath.
+- **Running another system**: perhaps starting a different system through the multi-boot menu, next to the stock recovery.
+- **Turning the phone into a server**: perhaps reusing an old phone as a small server.
+- **Rescue and backup**: perhaps copying files or repairing partitions when Android does not boot.
 
-Only the terminal is included now. Every system shares the recovery kernel, and the SELinux policy of the device can restrict it. For example, `chroot` is denied on the tested device, so a Linux distribution there needs another way to start.
+What is possible depends on the kernel, drivers and SELinux policy of the device. For example, network sockets and `chroot` are denied on the tested device, so a server or a Linux distribution would need a solution for that first.
+
+Only the terminal is included now.
 
 ## How Does It Work?
 
