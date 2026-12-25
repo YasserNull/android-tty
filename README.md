@@ -73,7 +73,7 @@ The boot menu and the supervisor are written in **Rust**, because they run at th
 
 ### Requirements
 
-- Linux on AArch64 (Debian in proot on the phone is enough)
+- Linux on AArch64 (ARM64). On an x86-64 PC, use an ARM64 virtual machine or container; this has not been tested yet
 - Python 3, make and pkg-config
 - `aarch64-linux-gnu-gcc` with static libc
 - Rust and Cargo
